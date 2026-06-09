@@ -1,25 +1,46 @@
 # Product Discovery Copilot
 
-Product Discovery Copilot is an early AI product prototype for turning raw user
-feedback into structured product insights. The project is being developed for
-small product teams that need to identify repeated pain points before deciding
-what belongs in an MVP.
+Product Discovery Copilot converts surveys, interviews, and support feedback
+into structured MVP recommendations. It detects themes, sentiment, and urgency,
+then combines those signals into an explainable priority score.
 
-## Planned capabilities
+## Current capabilities
 
-- Accept feedback from interviews, surveys, and support records
-- Group feedback into product themes
-- Estimate sentiment and urgency
-- Produce an explainable priority score
-- Present results through a React dashboard
-- Support a Python API and reproducible model pipeline
+- FastAPI service with versioned REST endpoints
+- Pydantic request and response validation
+- Deterministic local insight model
+- Optional OpenAI-compatible provider interface
+- Concurrent batch analysis and duplicate removal
+- Privacy-aware operational metrics
+- CSV ingestion, feature engineering, training, and evaluation pipeline
+- Automated Python tests
 
-## Initial architecture
+## Service flow
 
 ```text
-React interface -> Python API -> analysis service -> ranked insights
+Feedback batch
+      |
+      v
+Validation and deduplication
+      |
+      v
+Local model or hosted provider
+      |
+      v
+Explainable priority score and theme summary
 ```
 
-The first milestone focuses on product requirements, API boundaries, and a
-deterministic local baseline that can be tested without an external account.
+## Run the API
+
+```bash
+cd backend
+python -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev]"
+uvicorn app.main:app --reload
+```
+
+Interactive API documentation is available at `http://localhost:8000/docs`.
+The next milestone adds the React decision workspace and end-to-end delivery
+automation.
 
