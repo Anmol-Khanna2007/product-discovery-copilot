@@ -1,0 +1,23 @@
+text,label,source
+The dashboard crashes whenever I upload a large file,reliability,support
+The page is slow when our whole team signs in,performance,interview
+I did not understand how to create my first workspace,onboarding,survey
+Please connect tasks to my calendar,integrations,survey
+Keyboard focus disappears inside the settings dialog,accessibility,audit
+We need to assign feedback to another teammate,collaboration,interview
+I receive too many reminder emails,notifications,support
+An error deleted the filters I had selected,reliability,support
+Reports take almost a minute to load,performance,analytics
+The tutorial made the initial setup easy,onboarding,survey
+An export API would help our reporting process,integrations,interview
+The chart needs stronger color contrast,accessibility,audit
+Comments would make design review easier,collaboration,survey
+Let me choose which alerts are sent,notifications,interview
+The mobile screen freezes after I save,reliability,support
+Search results should load faster,performance,survey
+Setup instructions are confusing for new members,onboarding,interview
+We need a Slack integration for project updates,integrations,survey
+Screen reader labels are missing on the form,accessibility,audit
+Sharing permissions are difficult to understand,collaboration,support
+Push notifications arrive after the event,notifications,support
+
