@@ -1,0 +1,23 @@
+[
+  {
+    "name": "blocking reliability issue",
+    "input": "A critical crash has blocked our entire reporting workflow.",
+    "expected": {"theme": "reliability", "sentiment": "negative", "urgency": "high"}
+  },
+  {
+    "name": "positive onboarding signal",
+    "input": "The setup tutorial was easy and helpful.",
+    "expected": {"theme": "onboarding", "sentiment": "positive", "urgency": "low"}
+  },
+  {
+    "name": "integration request",
+    "input": "We need an API export to connect reporting tools.",
+    "expected": {"theme": "integrations", "sentiment": "neutral", "urgency": "medium"}
+  },
+  {
+    "name": "accessibility issue",
+    "input": "Keyboard focus is broken in the settings screen.",
+    "expected": {"theme": "accessibility", "sentiment": "negative", "urgency": "medium"}
+  }
+]
+
