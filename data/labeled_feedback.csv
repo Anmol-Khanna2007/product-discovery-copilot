@@ -20,4 +20,24 @@ We need a Slack integration for project updates,integrations,survey
 Screen reader labels are missing on the form,accessibility,audit
 Sharing permissions are difficult to understand,collaboration,support
 Push notifications arrive after the event,notifications,support
-
+The app crash error blocks the login screen,reliability,support
+Uploading a file fails with a broken request error,reliability,survey
+A critical bug freezes the project dashboard,reliability,interview
+The dashboard is slow to load after login,performance,support
+Search latency makes every query feel slow,performance,analytics
+The report page reaches a timeout during loading,performance,survey
+The setup tutorial is confusing for our new team,onboarding,interview
+New user onboarding needs clearer instructions,onboarding,survey
+Creating the first workspace is difficult without setup help,onboarding,support
+We need a calendar integration with export support,integrations,survey
+The Slack API integration should share project updates,integrations,interview
+An export API would connect our reporting tools,integrations,support
+Keyboard and screen reader labels are missing,accessibility,audit
+Color contrast and keyboard focus need improvement,accessibility,survey
+Screen reader accessibility is broken in the form,accessibility,support
+Our team needs to share and comment on feedback,collaboration,interview
+Let managers assign permissions to each team member,collaboration,survey
+We want to collaborate and share design notes,collaboration,support
+Email alert notifications should be optional,notifications,survey
+The push notification reminder arrives too late,notifications,support
+Let users control reminder and alert settings,notifications,interview

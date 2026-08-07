@@ -6,7 +6,9 @@ RECOMMENDATIONS = {
     "reliability": "Stabilize the failing flow before expanding its feature set.",
     "performance": "Measure the slow path and set a user-visible latency target.",
     "onboarding": "Prototype a shorter guided first-run experience with new users.",
-    "integrations": "Validate the highest-frequency integration before building connectors.",
+    "integrations": (
+        "Validate the highest-frequency integration before building connectors."
+    ),
     "accessibility": "Run a keyboard and screen-reader review with affected users.",
     "collaboration": "Map roles and sharing permissions before changing the team workflow.",
     "notifications": "Test timing and control preferences before adding more alerts.",
@@ -31,4 +33,3 @@ def summarize_themes(insights: list[Insight]) -> list[ThemeSummary]:
         for theme, items in grouped.items()
     ]
     return sorted(summaries, key=lambda item: item.average_priority, reverse=True)
-

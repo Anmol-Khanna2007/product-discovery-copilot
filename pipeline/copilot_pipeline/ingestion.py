@@ -1,4 +1,5 @@
 import csv
+from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -35,14 +36,16 @@ def load_labeled_csv(path: str | Path) -> list[LabeledFeedback]:
 def split_records(
     records: list[LabeledFeedback], validation_every: int = 4
 ) -> tuple[list[LabeledFeedback], list[LabeledFeedback]]:
-    """Create a deterministic split that is stable in CI and local demos."""
+    """Create a deterministic label-stratified split for small datasets."""
     if validation_every < 2:
         raise ValueError("validation_every must be at least 2")
-    train = [item for index, item in enumerate(records) if (index + 1) % validation_every]
-    validation = [
-        item for index, item in enumerate(records) if not (index + 1) % validation_every
-    ]
+    positions: Counter[str] = Counter()
+    train: list[LabeledFeedback] = []
+    validation: list[LabeledFeedback] = []
+    for item in records:
+        positions[item.label] += 1
+        target = validation if positions[item.label] % validation_every == 0 else train
+        target.append(item)
     if not train or not validation:
         raise ValueError("Dataset is too small for the requested split")
     return train, validation
-

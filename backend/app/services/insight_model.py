@@ -19,7 +19,15 @@ THEME_KEYWORDS: dict[str, set[str]] = {
     },
     "performance": {"slow", "latency", "loading", "lag", "faster", "speed", "timeout"},
     "onboarding": {"onboarding", "tutorial", "setup", "start", "confusing", "instructions"},
-    "integrations": {"integrate", "integration", "calendar", "slack", "canvas", "api", "export"},
+    "integrations": {
+        "integrate",
+        "integration",
+        "calendar",
+        "slack",
+        "canvas",
+        "api",
+        "export",
+    },
     "accessibility": {"keyboard", "screen", "reader", "contrast", "captions", "accessible"},
     "collaboration": {"share", "team", "comment", "assign", "collaborate", "permission"},
     "notifications": {"notification", "alert", "reminder", "email", "push"},
@@ -39,9 +47,12 @@ POSITIVE_WORDS = {
 NEGATIVE_WORDS = {
     "annoying",
     "bad",
+    "blocked",
     "broken",
     "confusing",
     "crash",
+    "crashing",
+    "critical",
     "difficult",
     "error",
     "hate",
@@ -114,9 +125,10 @@ class LocalInsightModel:
         sentiment: Sentiment,
         urgency: Urgency,
     ) -> str:
-        evidence = ", ".join(sorted(theme_hits)) if theme_hits else "no specific theme terms"
+        evidence = (
+            ", ".join(sorted(theme_hits)) if theme_hits else "no specific theme terms"
+        )
         return (
             f"Classified as {theme} from {evidence}; the language appears "
             f"{sentiment} with {urgency} urgency."
         )
-

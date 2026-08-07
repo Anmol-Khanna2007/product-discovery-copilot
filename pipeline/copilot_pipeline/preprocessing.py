@@ -33,9 +33,13 @@ def redact_personal_data(text: str) -> str:
 def features(text: str) -> Counter[str]:
     """Create unigram and adjacent-bigram count features."""
     safe_text = redact_personal_data(text).lower()
-    tokens = [token for token in TOKEN_PATTERN.findall(safe_text) if token not in STOP_WORDS]
+    tokens = [
+        token for token in TOKEN_PATTERN.findall(safe_text) if token not in STOP_WORDS
+    ]
     values = Counter(f"word:{token}" for token in tokens)
-    values.update(f"bigram:{left}_{right}" for left, right in zip(tokens, tokens[1:]))
+    values.update(
+        f"bigram:{left}_{right}"
+        for left, right in zip(tokens, tokens[1:], strict=False)
+    )
     values[f"meta:length_bucket_{min(len(tokens) // 5, 4)}"] += 1
     return values
-

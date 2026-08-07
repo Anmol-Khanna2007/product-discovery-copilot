@@ -54,7 +54,10 @@ class MultinomialNaiveBayes:
             scores[label] = score
 
         best = max(scores, key=scores.get)
-        shifted = {label: math.exp(score - max(scores.values())) for label, score in scores.items()}
+        shifted = {
+            label: math.exp(score - max(scores.values()))
+            for label, score in scores.items()
+        }
         confidence = shifted[best] / sum(shifted.values())
         return Prediction(label=best, confidence=round(confidence, 4))
 
@@ -85,4 +88,3 @@ class MultinomialNaiveBayes:
         model.feature_totals.update(artifact["feature_totals"])
         model.vocabulary.update(artifact["vocabulary"])
         return model
-

@@ -11,4 +11,6 @@ dist/
 *.sqlite3
 pipeline/artifacts/*
 !pipeline/artifacts/.gitkeep
-
+*.egg-info/
+pytest-of-root/
+pip-*/

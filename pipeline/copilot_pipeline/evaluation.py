@@ -36,7 +36,9 @@ def evaluate(
     f1_scores = []
     for label in labels:
         true_positive = confusion[label][label]
-        false_positive = sum(confusion[actual][label] for actual in confusion if actual != label)
+        false_positive = sum(
+            confusion[actual][label] for actual in confusion if actual != label
+        )
         false_negative = sum(
             count for predicted, count in confusion[label].items() if predicted != label
         )
@@ -57,4 +59,3 @@ def label_distribution(records: list[LabeledFeedback]) -> dict[str, float]:
     counts = Counter(record.label for record in records)
     total = max(1, len(records))
     return {label: round(count / total, 4) for label, count in sorted(counts.items())}
-
