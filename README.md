@@ -51,18 +51,17 @@ loading announcements, keyboard navigation, and JSON export.
 
 ### FastAPI AI service
 
-The API validates batches of up to 200 statements, removes normalized
-duplicates, analyzes items concurrently, and returns a score breakdown with
-every recommendation. The local model works without credentials. An
-OpenAI-compatible provider demonstrates hosted LLM integration through a clean
-adapter boundary.
+The API verifies up to 200 statements at once, eliminates any normalized
+duplicates, processes them simultaneously, and delivers the score distribution
+alongside each recommendation. The local model runs credential-free. A
+provider compatible with OpenAI shows the LLM integration in a hosted setting.
 
 ### Model and data pipeline
 
-The pipeline validates CSV data, redacts common identifiers, builds unigram and
-bigram features, trains an inspectable multinomial Naive Bayes classifier,
-reports accuracy and macro F1, serializes a versioned artifact, and compares
-label distributions for drift.
+The pipeline performs CSV validation, anonymizes common identifiers, creates 
+unigram/bigram feature set, trains a viewable multinomial Naïve Bayes model, 
+provides accuracy and macro-F1 scores, exports a versioned model, and checks 
+for label distribution drift.
 
 ### Prompt evaluation lab
 
