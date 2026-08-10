@@ -1,6 +1,6 @@
 # Product Discovery Copilot
 
-Product Discovery Copilot turns raw surveys, interviews, and support feedback
+Product Discovery Copilot is a project I made which turns raw surveys, interviews, and support feedback
 into an explainable MVP opportunity map. It detects themes, estimates sentiment
 and urgency, ranks problems with visible score components, and recommends the
 next product action.
