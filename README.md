@@ -6,9 +6,9 @@ and urgency, ranks problems with visible score components, and recommends the
 next product action.
 
 The application is designed around a realistic AI product team. Product
-managers receive prioritized opportunities, designers see repeated usability
-signals, engineers get a versioned REST contract, and data scientists can train,
-evaluate, save, serve, and monitor the model workflow.
+managers receive the most important opportunities, designers will see the  repeated usability
+signals, engineers get a versioned REST contract, and the data scientists can train,
+evaluate, save, serve, and monitor the model workflow, all fo which really helps.
 
 ## Engineering overview
 
